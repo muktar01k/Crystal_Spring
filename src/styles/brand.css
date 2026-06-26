@@ -1,0 +1,45 @@
+/**
+ * CrystalSpring brand palette — extracted from logo
+ * Primary accent: brand-blue (#00ADEF)
+ */
+
+:root {
+  --brand-navy: #0b5fa5;
+  --brand-blue: #1da9f2;
+  --brand-sky: #55c7ff;
+  --brand-text: #163047;
+  --brand-text-secondary: #35536b;
+  --brand-green: #8cc63f;
+  --brand-silver: #b1b3b3;
+  --brand-white: #ffffff;
+  --brand-gradient-blue: #2cb5ff;
+
+  --brand-primary: var(--brand-blue);
+  --brand-primary-dark: var(--brand-navy);
+  --brand-primary-light: var(--brand-sky);
+  --brand-accent: var(--brand-green);
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  --color-brand-navy: #0b5fa5;
+  --color-brand-blue: #1da9f2;
+  --color-brand-sky: #55c7ff;
+  --color-brand-green: #8cc63f;
+  --color-brand-silver: #b1b3b3;
+  --color-brand-white: #ffffff;
+
+  --color-brand-50: #e6f7fd;
+  --color-brand-100: #cceff9;
+  --color-brand-200: #99dff4;
+  --color-brand-300: #66cfee;
+  --color-brand-400: #33bfe9;
+  --color-brand-500: #00adef;
+  --color-brand-600: #008abe;
+  --color-brand-700: #00688e;
+  --color-brand-800: #00487c;
+  --color-brand-900: #00283c;
+}

@@ -1,0 +1,92 @@
+.nav-pill {
+  --nav-scroll: 0;
+
+  background: color-mix(
+    in srgb,
+    var(--brand-navy) calc(var(--nav-scroll) * 94%),
+    rgb(255 255 255 / calc(5% + (1 - var(--nav-scroll)) * 5%))
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--brand-blue) calc(var(--nav-scroll) * 35%),
+    rgb(255 255 255 / calc(10% + (1 - var(--nav-scroll)) * 5%))
+  );
+  box-shadow:
+    0 calc(var(--nav-scroll) * 4px) calc(var(--nav-scroll) * 24px)
+      rgb(0 72 124 / calc(var(--nav-scroll) * 0.35)),
+    0 calc(var(--nav-scroll) * 12px) calc(var(--nav-scroll) * 40px)
+      rgb(0 173 239 / calc(var(--nav-scroll) * 0.12));
+  backdrop-filter: blur(calc(4px + var(--nav-scroll) * 10px));
+  transform: scale(calc(1 - var(--nav-scroll) * 0.015));
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease,
+    transform 0.35s ease;
+}
+
+.nav-pill--active {
+  animation: nav-glow-breathe 4s ease-in-out infinite;
+}
+
+.nav-pill--active::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(0 173 239 / 0.45),
+    rgb(140 198 63 / 0.35),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: nav-border-flow 5s linear infinite;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--nav-scroll);
+}
+
+@keyframes nav-glow-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 4px 24px rgb(0 72 124 / 0.35),
+      0 12px 40px rgb(0 173 239 / 0.1);
+  }
+  50% {
+    box-shadow:
+      0 6px 28px rgb(0 72 124 / 0.45),
+      0 16px 48px rgb(0 173 239 / 0.2);
+  }
+}
+
+@keyframes nav-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.nav-header {
+  padding-top: calc(1rem - var(--nav-scroll) * 0.25rem);
+  transition: padding-top 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill--active {
+    animation: none;
+  }
+
+  .nav-pill--active::after {
+    animation: none;
+  }
+}

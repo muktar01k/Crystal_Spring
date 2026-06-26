@@ -1,0 +1,30 @@
+/* ── Shell / scroll kernel ── */
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-content {
+  flex: 1;
+  overflow-x: hidden;
+  position: relative;
+}
+
+[data-codia-role='shared_rail'] {
+  padding-left: 292px !important;
+  padding-right: 178px !important;
+  box-sizing: border-box !important;
+}
+
+[data-codia-role='shared_rail'] > * {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

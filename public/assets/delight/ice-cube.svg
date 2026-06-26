@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <path d="M8 20 L72 20 L68 68 L12 68 Z" fill="url(#iceGrad)" stroke="#fff" stroke-width="2"/>
+  <path d="M8 20 L40 8 L72 20" fill="#e3f5fc" stroke="#fff" stroke-width="1.5"/>
+  <path d="M20 30 L35 45 M45 25 L55 50" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="iceGrad" x1="0" y1="0" x2="80" y2="80">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="50%" stop-color="#b3e5fc"/>
+      <stop offset="100%" stop-color="#e1f5fe"/>
+    </linearGradient>
+  </defs>
+</svg>

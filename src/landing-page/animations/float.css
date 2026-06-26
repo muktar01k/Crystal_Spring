@@ -1,0 +1,131 @@
+/* Water drop — gentle vertical bob */
+@keyframes float-drop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--float-distance, -14px) * -1), 0);
+  }
+}
+
+/* Leaves / icons — side-to-side sway */
+@keyframes float-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rotate, 0deg));
+  }
+  33% {
+    transform: translate3d(var(--float-drift, 8px), calc(var(--float-distance, -6px) * -0.5), 0)
+      rotate(calc(var(--float-rotate, 0deg) + var(--float-tilt, 4deg)));
+  }
+  66% {
+    transform: translate3d(calc(var(--float-drift, 8px) * -1), calc(var(--float-distance, -6px) * -0.5), 0)
+      rotate(calc(var(--float-rotate, 0deg) - var(--float-tilt, 4deg)));
+  }
+}
+
+/* Water splashes — soft breathing pulse */
+@keyframes float-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: var(--float-opacity-min, 0.7);
+  }
+  50% {
+    transform: scale(var(--float-scale, 1.08));
+    opacity: 1;
+  }
+}
+
+/* Ribbon / badges — subtle wave */
+@keyframes float-wave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  25% {
+    transform: translate3d(var(--float-drift, 3px), calc(var(--float-distance, -5px) * -1), 0)
+      skewX(var(--float-skew, 2deg));
+  }
+  75% {
+    transform: translate3d(calc(var(--float-drift, 3px) * -1), calc(var(--float-distance, -5px) * -0.5), 0)
+      skewX(calc(var(--float-skew, 2deg) * -1));
+  }
+}
+
+/* Background orbs — slow drift */
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(
+        var(--float-drift, 10px),
+        calc(var(--float-distance, -20px) * -1),
+        0
+      )
+      rotate(calc(var(--float-rotate, 0deg) + var(--float-tilt, 3deg)));
+  }
+}
+
+@keyframes float-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(
+        calc(var(--float-drift, 10px) * -1),
+        var(--float-distance, -18px),
+        0
+      )
+      rotate(calc(var(--float-rotate, 0deg) - var(--float-tilt, 3deg)));
+  }
+}
+
+.animate-float-drop {
+  animation: float-drop var(--float-duration, 4.5s) ease-in-out var(--float-delay, 0s)
+    infinite;
+  will-change: transform;
+}
+
+.animate-float-sway {
+  animation: float-sway var(--float-duration, 5.5s) ease-in-out var(--float-delay, 0s)
+    infinite;
+  will-change: transform;
+}
+
+.animate-float-pulse {
+  animation: float-pulse var(--float-duration, 3.5s) ease-in-out var(--float-delay, 0s)
+    infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-wave {
+  animation: float-wave var(--float-duration, 5s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-float-drift {
+  animation: float-drift var(--float-duration, 8s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-float-drift-reverse {
+  animation: float-drift-reverse var(--float-duration, 9s) ease-in-out var(--float-delay, 0s)
+    infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-drop,
+  .animate-float-sway,
+  .animate-float-pulse,
+  .animate-float-wave,
+  .animate-float-drift,
+  .animate-float-drift-reverse {
+    animation: none;
+  }
+}
